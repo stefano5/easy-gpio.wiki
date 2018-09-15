@@ -51,3 +51,19 @@ Now to turn-off the pwm:
     $ kill -2 20350
 
 Where the "20350" is a PID to the process PWM.
+
+If you want read all initialized GPIO:
+
+    $ easy-gpio -r
+    >    +----- GPIO ----+----- VALUE ----+---- DIRECTION -------+
+    >    |       26      |        1       |        out           |
+    >    |       16      |        0       |        out           |
+    >    |       12      |        0       |        out           |
+    >    |       20      |        1       |        in            |
+    >    |       5       |        1       |        in            |
+    >    |       19      |        0       |        out           |
+    >    |       25      |        0       |        out           |
+    >    |       13      |        1       |        out           |
+    >    |       21      |        0       |        out           |
+    >    |       6       |        0       |        out           |
+    >    +---------------+----------------+----------------------+
