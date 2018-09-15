@@ -47,6 +47,6 @@ If you want simulate a pwm but yuo don't want the lock to the shell:
 
 Now to turn-off the pwm: 
 
-    $ kill -9 20350
+    $ kill -2 20350
 
 Where the "20350" is a PID to the process PWM.
