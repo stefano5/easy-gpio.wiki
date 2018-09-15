@@ -4,7 +4,8 @@ Tested on Raspberry pi3 model B+
 
 ## To install: 
 
-    $ sudo chmod +x install.sh $ ./install.sh
+    $ sudo chmod +x install.sh 
+    $ ./install.sh
 
 Now you can use the free software!
 ***
