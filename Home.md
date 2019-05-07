@@ -1,6 +1,6 @@
-This code work on raspberry to used simply the gpio
+This code work on raspberry to use simply the gpio.
 
-Tested on Raspberry pi3 model B+
+Tested on Raspberry pi3 model B+.
 
 ## To install: 
     $ cd easy-gpio-master/
@@ -16,46 +16,55 @@ Use this pictures, or anyone from google, to view gpio:
 ![](https://i.stack.imgur.com/KL4PZ.png)
 
 BE CAREFUL!!
+
 **The electrical part is supposed to be correct!!!!**
 
+***
 
 **EXAMPLE**
 
 
-if you want turn on the GPIO26:
+If you want turn on the GPIO26:
 
     $ easy-gpio 26 1 
     >No output 
-Effect: if pin 26 was LOW, now will be HIGH
-        otherwise, remain LOW value
+Effect: if pin 26 was LOW, now will be HIGH.
+        Otherwise, remain LOW value.
+
+***
 
 if you want switch the value of GPIO26: 
 
     $ easy-gpio 26 -t 
     >Pin 26 now is LOW 
-Effect: if pin 26 was LOW, now will be HIGH
-        otherwise, pin 26 now will be LOW (like example)
+Effect: if pin 26 was LOW, now will be HIGH.
+        Otherwise, now pin 26 will be LOW (like example).
 
+***
 
-if you want read the value of GPIO26: 
+If you want read the value of GPIO26: 
 
     $ easy-gpio 26 
     >Value of pin is: 0 
     >The direction is: OUT
-Effect: if, and only if, pin 26 was be initialized then its value will be printed
+Effect: if, and only if, pin 26 was be initialized then its value will be printed. Otherwise nothing to print. 
+That is an exception then other commands, because only this command can failure. Other commands works **always**.
 
 ***
+
 SIMULATE PWM
 
-if you want simulate a pwm (note: first you have to put the magic word 'pwm')
+If you want simulate a pwm (remember: first you have to put the magic word 'pwm')
 
     $ easy-gpio pwm 0.5 26 
     >Frequency: 0.50 pin: 12 pid: 20340 
     >
 
-Where: 0.5 is the frequency. Range [0,1], step to 0.001. 
-       26 is the number of gpio 
-note: after this command the shell is lock. To exit press ctrl + C to send a signal SIGINT. 
+Where: 0.5 is the frequency. Range [0,1], step to 0.001. Instead 26 is the number of GPIO. 
+
+Note: after this command the shell is locked. To exit press 'ctrl' + 'C' to send a SIGINT signal. The pwm will be stopped. 
+
+Sure, you can press 'ctrl' + 'z' to send in background the process (use 'fg' to get in foreground the process).
 
 If you want simulate a pwm but you don't want the lock to the shell: 
 
@@ -85,15 +94,19 @@ If you want read all initialized GPIO:
     >    +---------------+----------------+----------------------+
 Note: when you turn-on your raspberry, by default, you should not see any items in this table because all the GPIOs are **not initialized**. 
 
+***
+
 If you want initialized a GPIO only (without modify the GPIO):
 
-    $ easy-gpio -i 26 in
-    >
+    $ easy-gpio -i 26 
+
 Note that the software required the desired direction which could be "in" or "out".
 
 Of course, this command is exactly equivalent then:
   
     $ easy-gpio 26 0
-    >
-because the problem of initialized is autonomously solved by this command.
+
+Because the problem of initialized is autonomously solved by this command.
+
+
 
